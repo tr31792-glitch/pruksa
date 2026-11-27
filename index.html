@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | น.ส. พฤกษา เล็กเงาดี - คณะการสื่อสารมวลชน สาขาภาพยนตร์ มช.</title>
+    
+    <!-- เรียกใช้งานฟอนต์ Prompt จาก Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ธีมสีม่วงดอกรัก-ขาว ประจำมหาวิทยาลัยเชียงใหม่ */
+        :root {
+            --primary-purple: #5b2c86;      /* ม่วงเข้ม มช. */
+            --secondary-purple: #7c43bd;    /* ม่วงดอกรักสดใส */
+            --light-purple: #f6f0fc;        /* ม่วงอ่อนพาสเทลสำหรับพื้นหลัง */
+            --accent-purple: #e9d8fd;       /* ม่วงอ่อนสำหรับขอบและป้าย */
+            --cmu-green: #008c45;           /* เขียวใบสัก (สีเสริมจากตรามหาวิทยาลัย) */
+            --white: #ffffff;
+            --text-dark: #1f172a;
+            --text-muted: #5c526b;
+            --border-color: #e4d7f2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* เมนูนำทาง (Navigation Bar) */
+        header {
+            background-color: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 2px 12px rgba(91, 44, 134, 0.06);
+        }
+
+        .nav-container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-purple);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .logo span {
+            color: var(--secondary-purple);
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.75rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-purple);
+        }
+
+        .btn-github-nav {
+            background-color: var(--primary-purple);
+            color: var(--white) !important;
+            padding: 0.5rem 1.15rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+
+        .btn-github-nav:hover {
+            background-color: var(--secondary-purple);
+            transform: translateY(-1px);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary-purple);
+            cursor: pointer;
+        }
+
+        /* ส่วนที่ 1: หน้าแรก (Hero Section - พื้นหลังไล่เฉดสีม่วงดอกรัก) */
+        .hero {
+            background: linear-gradient(135deg, #ede0fa 0%, var(--light-purple) 55%, var(--white) 100%);
+            padding: 5rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero-container {
+            max-width: 1140px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: var(--accent-purple);
+            color: var(--primary-purple);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.35rem 1rem;
+            border-radius: 50px;
+            margin-bottom: 1rem;
+            border: 1px solid #d6bcfa;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            line-height: 1.25;
+            color: var(--text-dark);
+            margin-bottom: 0.6rem;
+        }
+
+        .hero h1 span {
+            color: var(--primary-purple);
+        }
+
+        .hero-subtitle {
+            font-size: 1.05rem;
+            color: var(--secondary-purple);
+            font-weight: 500;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            max-width: 580px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-purple);
+            color: var(--white);
+            padding: 0.75rem 1.75rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.2s, box-shadow 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary-purple);
+            box-shadow: 0 4px 14px rgba(124, 67, 189, 0.28);
+        }
+
+        .btn-outline {
+            background-color: var(--white);
+            color: var(--primary-purple);
+            border: 1.5px solid var(--primary-purple);
+            padding: 0.75rem 1.75rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--light-purple);
+        }
+
+        .hero-card {
+            background-color: var(--white);
+            border: 1.5px solid var(--accent-purple);
+            border-radius: 18px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 12px 28px rgba(91, 44, 134, 0.1);
+        }
+
+        /* กรอบแสดงตราสัญลักษณ์มหาวิทยาลัยเชียงใหม่ */
+        .uni-logo-wrapper {
+            width: 170px;
+            height: 170px;
+            margin: 0 auto 1.25rem;
+            border-radius: 50%;
+            background-color: var(--white);
+            box-shadow: 0 8px 20px rgba(91, 44, 134, 0.16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .uni-logo-wrapper svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1.25rem;
+        }
+
+        .skill-tags span {
+            background-color: var(--light-purple);
+            color: var(--primary-purple);
+            font-size: 0.8rem;
+            padding: 0.3rem 0.75rem;
+            border-radius: 6px;
+            font-weight: 500;
+            border: 1px solid var(--border-color);
+        }
+
+        /* โครงสร้าง Section ทั่วไป */
+        section {
+            padding: 4.5rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            color: var(--primary-purple);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* ส่วนที่ 2: แนะนำตัว (About) */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .info-box {
+            background-color: var(--light-purple);
+            border-left: 4px solid var(--secondary-purple);
+            padding: 1.75rem;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .info-box h3 {
+            color: var(--primary-purple);
+            margin-bottom: 0.75rem;
+            font-size: 1.2rem;
+        }
+
+        .info-box ul {
+            list-style-position: inside;
+            color: var(--text-dark);
+        }
+
+        .info-box li {
+            margin-bottom: 0.55rem;
+        }
+
+        /* ส่วนที่ 3: ผลงาน (Portfolio Cards - พื้นหลังสีม่วงอ่อนพาสเทล) */
+        .portfolio-section {
+            background-color: var(--light-purple);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 1.75rem;
+        }
+
+        .card {
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(91, 44, 134, 0.12);
+            border-color: #cbb2e8;
+        }
+
+        .card-tag {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--secondary-purple);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            margin-bottom: 0.75rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-link {
+            color: var(--primary-purple);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.94rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .card-link:hover {
+            color: var(--secondary-purple);
+            text-decoration: underline;
+        }
+
+        /* ส่วนที่ 4: กิจกรรม (Activities) */
+        .activity-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .activity-item {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            background-color: var(--white);
+            transition: border-color 0.2s;
+        }
+
+        .activity-item:hover {
+            border-color: var(--secondary-purple);
+        }
+
+        .activity-date {
+            display: inline-block;
+            background-color: var(--light-purple);
+            color: var(--primary-purple);
+            font-size: 0.82rem;
+            font-weight: 600;
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            margin-bottom: 0.75rem;
+        }
+
+        .activity-item h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .activity-item p {
+            color: var(--text-muted);
+            font-size: 0.93rem;
+        }
+
+        /* ส่วนท้ายเว็บไซต์ (Footer - พื้นหลังสีม่วงเข้ม มช.) */
+        footer {
+            background: linear-gradient(135deg, #4a2070 0%, var(--primary-purple) 100%);
+            color: var(--white);
+            padding: 3rem 1.5rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1140px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .footer-logo-circle {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background-color: var(--white);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .footer-logo-circle svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .footer-info h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .footer-info p {
+            color: var(--accent-purple);
+            font-size: 0.92rem;
+            max-width: 420px;
+        }
+
+        .footer-contact h4 {
+            font-size: 1.05rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-contact ul {
+            list-style: none;
+            font-size: 0.92rem;
+            color: var(--accent-purple);
+        }
+
+        .footer-contact li {
+            margin-bottom: 0.4rem;
+        }
+
+        .footer-contact a {
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .footer-contact a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            max-width: 1140px;
+            margin: 1.5rem auto 0;
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--accent-purple);
+        }
+
+        /* รองรับการแสดงผลบนโทรศัพท์มือถือ (Responsive) */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                padding: 1.5rem;
+                border-bottom: 1px solid var(--border-color);
+                box-shadow: 0 8px 16px rgba(91, 44, 134, 0.08);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 1.95rem;
+            }
+
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- เมนูนำทาง -->
+    <header>
+        <nav class="nav-container">
+            <a href="#home" class="logo">Pruksa<span>.FilmPortfolio</span></a>
+            <button class="menu-toggle" id="menuToggle" aria-label="เปิดเมนูนำทาง">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">หน้าแรก</a></li>
+                <li><a href="#about">แนะนำตัว</a></li>
+                <li><a href="#portfolio">ผลงาน</a></li>
+                <li><a href="#activities">กิจกรรม</a></li>
+                <li>
+                    <a href="https://github.com/pruksa-film-portfolio" target="_blank" rel="noopener noreferrer" class="btn-github-nav">
+                        GitHub ↗
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ส่วนที่ 1: หน้าแรก -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div>
+                <span class="badge">PORTFOLIO • คณะการสื่อสารมวลชน สาขาภาพยนตร์ มช.</span>
+                <h1>สวัสดีค่ะ <span>น.ส. พฤกษา เล็กเงาดี</span></h1>
+                <p class="hero-subtitle">ชั้นมัธยมศึกษาปีที่ 6 • แผนการเรียนวิทยาศาสตร์-คณิตศาสตร์ • โรงเรียนธัญรัตน์</p>
+                <p>
+                    มีความหลงใหลในการเล่าเรื่องผ่านภาพ เสียง และงานสร้างภาพยนตร์ 
+                    ผสานทักษะการคิดวิเคราะห์เชิงระบบจากสายวิทยาศาสตร์-คณิตศาสตร์ 
+                    เข้ากับความคิดสร้างสรรค์และเทคโนโลยีการผลิตสื่อดิจิทัลยุคใหม่ 
+                    เพื่อเตรียมความพร้อมสู่รั้วมหาวิทยาลัยเชียงใหม่
+                </p>
+                <div class="hero-buttons">
+                    <a href="#portfolio" class="btn-primary">ชมผลงานภาพยนตร์และสื่อสร้างสรรค์</a>
+                    <a href="https://github.com/pruksa-film-portfolio" target="_blank" rel="noopener noreferrer" class="btn-outline">
+                        เปิดดูคลังผลงาน GitHub ↗
+                    </a>
+                </div>
+            </div>
+
+            <!-- การ์ดแสดงตราสัญลักษณ์มหาวิทยาลัยเชียงใหม่ -->
+            <div class="hero-card">
+                <div class="uni-logo-wrapper" title="ตราสัญลักษณ์มหาวิทยาลัยเชียงใหม่">
+                    <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <path id="topArc" d="M 42,150 A 108,108 0 1,1 258,150" />
+                            <path id="bottomArc" d="M 36,154 A 114,114 0 0,0 264,154" />
+                        </defs>
+
+                        <!-- ขอบวงกลมสีเขียวและพื้นวงแหวนสีขาว -->
+                        <circle cx="150" cy="150" r="145" fill="#008c45" />
+                        <circle cx="150" cy="150" r="139" fill="#ffffff" />
+
+                        <!-- วงกลมตรงกลางสีม่วงประจำมหาวิทยาลัยเชียงใหม่ -->
+                        <circle cx="150" cy="150" r="92" fill="#8b69b2" stroke="#008c45" stroke-width="4.5" />
+
+                        <!-- ข้อความภาษาล้านนา/บาลี ด้านบน -->
+                        <text fill="#008c45" font-size="22" font-weight="700" letter-spacing="1.5">
+                            <textPath href="#topArc" startOffset="50%" text-anchor="middle">
+                                อตฺตานํ ทมยนฺติ ปณฺฑิตา
+                            </textPath>
+                        </text>
+
+                        <!-- ข้อความ มหาวิทยาลัยเชียงใหม่ พ.ศ. ๒๕๐๗ ด้านล่าง -->
+                        <text fill="#8b69b2" font-size="18.5" font-weight="700" letter-spacing="1">
+                            <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">
+                                มหาวิทยาลัยเชียงใหม่ พ.ศ. ๒๕๐๗
+                            </textPath>
+                        </text>
+
+                        <!-- ดอกสักประดับซ้าย-ขวา -->
+                        <g transform="translate(34, 150)" fill="none" stroke="#008c45" stroke-width="1.8">
+                            <circle cx="0" cy="0" r="4" fill="#ffffff"/>
+                            <circle cx="0" cy="-8" r="4"/>
+                            <circle cx="7.5" cy="-2.5" r="4"/>
+                            <circle cx="4.7" cy="6.5" r="4"/>
+                            <circle cx="-4.7" cy="6.5" r="4"/>
+                            <circle cx="-7.5" cy="-2.5" r="4"/>
+                        </g>
+                        <g transform="translate(266, 150)" fill="none" stroke="#008c45" stroke-width="1.8">
+                            <circle cx="0" cy="0" r="4" fill="#ffffff"/>
+                            <circle cx="0" cy="-8" r="4"/>
+                            <circle cx="7.5" cy="-2.5" r="4"/>
+                            <circle cx="4.7" cy="6.5" r="4"/>
+                            <circle cx="-4.7" cy="6.5" r="4"/>
+                            <circle cx="-7.5" cy="-2.5" r="4"/>
+                        </g>
+
+                        <!-- รัศมีคบเพลิง -->
+                        <g fill="#ffffff" stroke="#1e1b24" stroke-width="2" stroke-linejoin="round">
+                            <polygon points="150,82 146,66 154,66" />
+                            <polygon points="136,85 126,71 134,68" />
+                            <polygon points="164,85 166,68 174,71" />
+                            <polygon points="132,96 92,86 90,94" />
+                            <polygon points="168,96 210,94 208,86" />
+                            <polygon points="132,106 82,115 85,124" />
+                            <polygon points="168,106 215,124 218,115" />
+                        </g>
+
+                        <!-- คบเพลิงและเปลวไฟ -->
+                        <g stroke="#1e1b24" stroke-width="2" stroke-linejoin="round">
+                            <path d="M150,104 C143,99 144,90 150,83 C153,88 157,91 155,96 C158,95 159,99 155,104 Z" fill="#ffffff"/>
+                            <polygon points="145,105 155,105 153,125 147,125" fill="#ffffff"/>
+                            <line x1="145" y1="109" x2="155" y2="109"/>
+                            <line x1="146" y1="113" x2="154" y2="113"/>
+                        </g>
+
+                        <!-- ช้างเผือกชูคบเพลิง -->
+                        <g fill="#ffffff" stroke="#1e1b24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M189,165 C197,172 199,185 196,196" fill="none"/>
+                            <polygon points="196,195 193,202 199,202" fill="#ffffff"/>
+                            <path d="M167,182 L167,212 C167,216 177,216 177,212 L177,192" />
+                            <path d="M176,178 L178,215 C178,220 190,220 190,215 L189,166" />
+                            <path d="M133,182 L132,213 C132,217 142,217 142,213 L143,192" />
+                            <path d="M189,166 C191,148 180,136 161,137 C148,138 139,133 128,136 C119,138 114,146 115,155 C115,161 118,164 123,164 C128,164 131,160 131,155 C131,150 128,147 125,147 C124,142 128,139 133,139" />
+                            <path d="M115,155 C107,154 103,144 105,132 C108,119 124,113 145,116 C152,117 154,123 147,124 C132,124 118,127 116,136 C115,142 118,147 123,148" />
+                            <path d="M141,175 L140,215 C140,220 153,220 153,215 L154,188 C161,189 169,188 175,185" />
+                            <path d="M142,140 C152,138 158,147 156,158 C154,167 145,169 140,164 C137,160 138,151 142,146" />
+                            <path d="M122,162 C113,166 105,166 100,162 C106,162 114,160 120,157" />
+                            <circle cx="126" cy="146" r="1.6" fill="#1e1b24" />
+                        </g>
+                    </svg>
+                </div>
+
+                <h3 style="color: var(--primary-purple);">มหาวิทยาลัยเชียงใหม่</h3>
+                <p style="font-size: 0.92rem; color: var(--secondary-purple); font-weight: 500; margin-top: 0.25rem;">
+                    คณะการสื่อสารมวลชน<br>สาขาวิชาภาพยนตร์
+                </p>
+                <div class="skill-tags">
+                    <span>Short Film</span>
+                    <span>Screenwriting</span>
+                    <span>Cinematography</span>
+                    <span>Video Editing</span>
+                    <span>Storyboarding</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนที่ 2: แนะนำตัว -->
+    <section id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>แนะนำตัว (Profile & Statement)</h2>
+                <p>ข้อมูลการศึกษา ทักษะพื้นฐาน และแรงบันดาลใจในการศึกษาต่อด้านภาพยนตร์</p>
+            </div>
+            <div class="about-grid">
+                <div class="info-box">
+                    <h3>ข้อมูลส่วนตัวและการศึกษา</h3>
+                    <ul>
+                        <li><strong>ชื่อ-สกุล:</strong> นางสาวพฤกษา เล็กเงาดี</li>
+                        <li><strong>ระดับชั้น:</strong> มัธยมศึกษาปีที่ 6</li>
+                        <li><strong>แผนการเรียน:</strong> วิทยาศาสตร์-คณิตศาสตร์</li>
+                        <li><strong>สถานศึกษา:</strong> โรงเรียนธัญรัตน์ จังหวัดปทุมธานี</li>
+                        <li><strong>สาขาที่สมัคร:</strong> คณะการสื่อสารมวลชน สาขาวิชาภาพยนตร์ มหาวิทยาลัยเชียงใหม่</li>
+                    </ul>
+                </div>
+                <div class="info-box">
+                    <h3>จุดแข็งและแรงบันดาลใจด้านภาพยนตร์</h3>
+                    <ul>
+                        <li><strong>การผสานศาสตร์และศิลป์:</strong> นำกระบวนการคิดอย่างเป็นระบบและการวางแผนจากสายวิทย์-คณิต มาประยุกต์ใช้ในการบริหารกองถ่ายและการลำดับเรื่องราว</li>
+                        <li><strong>การเล่าเรื่องด้วยภาพ (Visual Storytelling):</strong> สนใจการสื่อสารอารมณ์และประเด็นทางสังคมผ่านมุมกล้อง แสง สี และงานตัดต่อ</li>
+                        <li><strong>ทักษะด้านการผลิตสื่อ:</strong> สามารถเขียนบทภาพยนตร์สั้น วาดสตอรี่บอร์ด ถ่ายทำ และตัดต่อวิดีโอด้วยโปรแกรมตัดต่อมาตรฐาน</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนที่ 3: ผลงาน -->
+    <section id="portfolio" class="portfolio-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>ผลงานด้านภาพยนตร์และสื่อสร้างสรรค์</h2>
+                <p>ตัวอย่างผลงานการผลิตหนังสั้น บทภาพยนตร์ และโปรเจกต์สื่อดิจิทัลในระหว่างศึกษาระดับมัธยมศึกษาตอนปลาย</p>
+            </div>
+            <div class="cards-grid">
+                <!-- การ์ดผลงานที่ 1 -->
+                <article class="card">
+                    <div>
+                        <div class="card-tag">Short Film • ผู้กำกับและเขียนบท</div>
+                        <h3>หนังสั้นสะท้อนสังคมวัยเรียน (ผลงานตัวอย่าง)</h3>
+                        <p>
+                            ภาพยนตร์สั้นความยาว 8 นาที ถ่ายทอดมุมมองความฝันและการค้นหาตัวตนของนักเรียนมัธยมปลาย 
+                            รับผิดชอบตั้งแต่การพัฒนาบท สตอรี่บอร์ด กำกับการแสดง ไปจนถึงขั้นตอนลำดับภาพ
+                        </p>
+                    </div>
+                    <a href="https://github.com/pruksa-film-portfolio/short-film-project" target="_blank" rel="noopener noreferrer" class="card-link">
+                        ดูรายละเอียดและบทภาพยนตร์บน GitHub →
+                    </a>
+                </article>
+
+                <!-- การ์ดผลงานที่ 2 -->
+                <article class="card">
+                    <div>
+                        <div class="card-tag">Documentary • ถ่ายภาพและตัดต่อ</div>
+                        <h3>สารคดีสั้นวิถีชุมชนและสิ่งแวดล้อม</h3>
+                        <p>
+                            ผลงานสารคดีเชิงสร้างสรรค์ที่นำเสนอเรื่องราวการอนุรักษ์สิ่งแวดล้อมในท้องถิ่น 
+                            เน้นการเล่าเรื่องผ่านภาพธรรมชาติ เสียงบรรยากาศจริง และการสัมภาษณ์เชิงลึก
+                        </p>
+                    </div>
+                    <a href="https://github.com/pruksa-film-portfolio/documentary-project" target="_blank" rel="noopener noreferrer" class="card-link">
+                        ดูรายละเอียดโครงงานและสตอรี่บอร์ดบน GitHub →
+                    </a>
+                </article>
+
+                <!-- การ์ดผลงานที่ 3 -->
+                <article class="card">
+                    <div>
+                        <div class="card-tag">Screenplay & Media • งานเขียนและสื่อออนไลน์</div>
+                        <h3>คลังบทภาพยนตร์สั้นและวิดีโอประชาสัมพันธ์โรงเรียน</h3>
+                        <p>
+                            รวบรวมตัวอย่างบทภาพยนตร์สั้น (Screenplay) การออกแบบงานสร้าง และผลงานผลิตสื่อวิดีโอประชาสัมพันธ์
+                            กิจกรรมต่าง ๆ ของโรงเรียนธัญรัตน์
+                        </p>
+                    </div>
+                    <a href="https://github.com/pruksa-film-portfolio/screenplay-archive" target="_blank" rel="noopener noreferrer" class="card-link">
+                        เปิดดูคลังเอกสารและผลงานบน GitHub →
+                    </a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนที่ 4: กิจกรรม -->
+    <section id="activities">
+        <div class="container">
+            <div class="section-header">
+                <h2>กิจกรรมและประสบการณ์ที่เกี่ยวข้อง</h2>
+                <p>การเข้าร่วมอบรมเชิงปฏิบัติการ การประกวดผลงาน และการทำกิจกรรมด้านสื่อสารมวลชนในโรงเรียน</p>
+            </div>
+            <div class="activity-list">
+                <div class="activity-item">
+                    <span class="activity-date">มัธยมศึกษาปีที่ 6</span>
+                    <h3>อบรมเชิงปฏิบัติการด้านการผลิตภาพยนตร์สั้น</h3>
+                    <p>
+                        เข้าร่วมค่ายและเวิร์กชอปเรียนรู้กระบวนการสร้างภาพยนตร์ (Pre-Production, Production, Post-Production) 
+                        การวางแผนมุมกล้อง และเทคนิคการเล่าเรื่องสำหรับเยาวชน
+                    </p>
+                </div>
+                <div class="activity-item">
+                    <span class="activity-date">มัธยมศึกษาปีที่ 5 – 6</span>
+                    <h3>ฝ่ายโสตทัศนูปกรณ์และสื่อประชาสัมพันธ์โรงเรียน</h3>
+                    <p>
+                        ร่วมบันทึกภาพนิ่ง ถ่ายทำวิดีโอ และตัดต่อคลิปสรุปภาพบรรยากาศกิจกรรมสำคัญของโรงเรียนธัญรัตน์ 
+                        ฝึกการทำงานร่วมกับผู้อื่นภายใต้เวลาที่จำกัด
+                    </p>
+                </div>
+                <div class="activity-item">
+                    <span class="activity-date">มัธยมศึกษาปีที่ 5</span>
+                    <h3>เข้าร่วมการประกวดสื่อสร้างสรรค์และโครงงานบูรณาการ</h3>
+                    <p>
+                        นำความรู้ด้านวิทยาศาสตร์และเทคโนโลยีมาประยุกต์สร้างสรรค์สื่อวิดีโอให้ความรู้ 
+                        พัฒนาทักษะการสื่อสารเนื้อหาที่ซับซ้อนให้เข้าใจง่ายและน่าสนใจ
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ส่วนท้ายเว็บไซต์ -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="footer-logo-circle" title="ตราสัญลักษณ์มหาวิทยาลัยเชียงใหม่">
+                    <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="150" cy="150" r="145" fill="#008c45" />
+                        <circle cx="150" cy="150" r="139" fill="#ffffff" />
+                        <circle cx="150" cy="150" r="95" fill="#8b69b2" stroke="#008c45" stroke-width="5" />
+                        <g fill="#ffffff" stroke="#1e1b24" stroke-width="2.5" stroke-linejoin="round">
+                            <polygon points="150,80 145,62 155,62" />
+                            <polygon points="132,96 90,85 88,94" />
+                            <polygon points="168,96 212,94 210,85" />
+                            <polygon points="145,105 155,105 153,125 147,125" />
+                            <path d="M189,166 C191,148 180,136 161,137 C148,138 139,133 128,136 C119,138 114,146 115,155 C115,161 118,164 123,164 C128,164 131,160 131,155 C131,150 128,147 125,147 C124,142 128,139 133,139" />
+                            <path d="M115,155 C107,154 103,144 105,132 C108,119 124,113 145,116 C152,117 154,123 147,124 C132,124 118,127 116,136 C115,142 118,147 123,148" />
+                            <path d="M141,175 L140,215 C140,220 153,220 153,215 L154,188 C161,189 169,188 175,185 L178,215 C178,220 190,220 190,215 L189,166" />
+                        </g>
+                    </svg>
+                </div>
+                <div class="footer-info">
+                    <h3>E-Portfolio • นางสาวพฤกษา เล็กเงาดี</h3>
+                    <p>
+                        จัดทำขึ้นเพื่อประกอบการพิจารณาคัดเลือกเข้าศึกษาต่อ คณะการสื่อสารมวลชน สาขาวิชาภาพยนตร์ มหาวิทยาลัยเชียงใหม่
+                    </p>
+                </div>
+            </div>
+            <div class="footer-contact">
+                <h4>ข้อมูลติดต่อสาธารณะ</h4>
+                <ul>
+                    <li>อีเมล: <a href="mailto:pruksa.film.portfolio@example.com">pruksa.film.portfolio@example.com</a></li>
+                    <li>GitHub: <a href="https://github.com/pruksa-film-portfolio" target="_blank" rel="noopener noreferrer">github.com/pruksa-film-portfolio</a></li>
+                    <li>สถานศึกษา: โรงเรียนธัญรัตน์ (แผนการเรียนวิทย์-คณิต)</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; <span id="currentYear"></span> นางสาวพฤกษา เล็กเงาดี | คณะการสื่อสารมวลชน สาขาภาพยนตร์ มหาวิทยาลัยเชียงใหม่
+        </div>
+    </footer>
+
+    <!-- JavaScript สำหรับเมนูมือถือและอัปเดตปีอัตโนมัติ -->
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        const thaiYear = new Date().getFullYear() + 543;
+        document.getElementById('currentYear').textContent = thaiYear;
+    </script>
+</body>
+</html>
